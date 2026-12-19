@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet FM-1</title>
+<meta name="description" content="Les firmwares à essayer sur mon M-VAVE FM-1, dans l'ordre, et ce que j'en pense.">
+<style>
+  :root {
+    --papier: #eceae5;
+    --carte: #f7f6f3;
+    --encre: #1d1d1b;
+    --gris: #5c5b57;
+    --trait: #cfccc4;
+    --accent: #c2410c;
+    --ecran: #16201a;
+    --phosphore: #b9f3c6;
+    --phosphore-doux: #7fb58c;
+    --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --r: 6px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papier); color: var(--encre); font: 16px/1.5 var(--sans); }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.15rem; margin: 40px 0 8px; }
+  p { margin: 0 0 8px; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sous { color: var(--gris); margin-bottom: 16px; }
+
+  .fiche { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: .92rem; margin: 16px 0 0; padding: 0; }
+  .fiche dt { font-family: var(--mono); color: var(--gris); }
+  .fiche dd { margin: 0; }
+
+  /* Signature : le prochain essai, comme sur l'écran du FM-1 */
+  .ecran { background: var(--ecran); color: var(--phosphore); border-radius: var(--r); padding: 16px; margin-top: 24px; font-family: var(--mono); }
+  .ecran .etiquette { color: var(--phosphore-doux); font-size: .8rem; }
+  .ecran h2 { margin: 4px 0 8px; font-size: 1.5rem; color: var(--phosphore); font-family: var(--mono); }
+  .ecran p { font-family: var(--sans); color: #dfeee2; font-size: .95rem; }
+  .ecran ol { font-family: var(--sans); color: #dfeee2; font-size: .95rem; padding-left: 20px; margin: 8px 0 16px; }
+  .ecran ol a { color: var(--phosphore); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r); font: 600 .95rem var(--sans); text-decoration: none; border: 1px solid transparent; }
+  .btn-principal { background: var(--phosphore); color: var(--ecran); }
+  .btn-second { border-color: var(--phosphore-doux); color: var(--phosphore); }
+
+  /* Parcours : une vraie séquence, donc numérotée */
+  .parcours { list-style: none; padding: 0; margin: 0; counter-reset: etape; }
+  .etape { counter-increment: etape; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r); padding: 16px; margin-bottom: 8px; }
+  .etape-tete { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .etape-tete::before { content: counter(etape); font-family: var(--mono); color: var(--gris); }
+  .etape h3 { margin: 0; font-size: 1.05rem; }
+  .etape .titre { color: var(--gris); font-size: .92rem; }
+  .statut { margin-left: auto; font-family: var(--mono); font-size: .8rem; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--trait); }
+  .statut-en-cours { border-color: var(--accent); color: var(--accent); }
+  .statut-garde { background: var(--encre); color: var(--carte); border-color: var(--encre); }
+  .statut-ecarte { color: var(--gris); text-decoration: line-through; }
+  .etape.est-prochain { border-color: var(--accent); }
+  .etape p { margin-top: 8px; font-size: .95rem; }
+  .regarder { color: var(--gris); font-size: .9rem; }
+  .notes { border-left: 3px solid var(--accent); padding-left: 8px; }
+  .liens { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: .92rem; }
+  .liens a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  .regles { padding-left: 20px; }
+  .regles li { margin-bottom: 4px; }
+  details { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r); padding: 0 16px; margin-bottom: 8px; }
+  summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+  details[open] { padding-bottom: 12px; }
+
+  .filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+  .filtres select, .filtres input { min-height: 44px; font: inherit; padding: 0 12px; border: 1px solid var(--trait); border-radius: var(--r); background: var(--carte); color: var(--encre); }
+  .filtres input { flex: 1 1 200px; }
+  .compte { color: var(--gris); font-size: .9rem; font-family: var(--mono); }
+  .catalogue { list-style: none; padding: 0; margin: 0; }
+  .catalogue li { border-top: 1px solid var(--trait); padding: 12px 0; }
+  .catalogue .ligne { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .catalogue strong { font-size: 1rem; }
+  .meta { color: var(--gris); font-size: .85rem; font-family: var(--mono); }
+  .catalogue p { font-size: .9rem; margin: 4px 0 0; }
+  .plus { min-height: 44px; margin-top: 8px; padding: 0 16px; font: 600 .95rem var(--sans); background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r); cursor: pointer; color: var(--encre); }
+  footer { margin-top: 48px; color: var(--gris); font-size: .85rem; }
+  .erreur { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Carnet FM-1</h1>
+    <p class="sous">Les firmwares à essayer sur mon M-VAVE FM-1, dans l'ordre, et ce que j'en pense après.</p>
+    <dl class="fiche" id="fiche">
+      <dt>firmware</dt><dd>Officiel V15</dd>
+      <dt>puce</dt><dd>Pas encore vérifiée</dd>
+    </dl>
+  </header>
+
+  <section class="ecran" id="prochain" aria-labelledby="prochain-nom">
+    <div class="etiquette">PROCHAIN ESSAI</div>
+    <h2 id="prochain-nom">Chargement…</h2>
+    <noscript><p>Cette page a besoin de JavaScript pour afficher le parcours. Le catalogue complet est sur <a href="https://thefirmwarehub.com">The Firmware Hub</a>.</p></noscript>
+  </section>
+
+  <h2>Le parcours</h2>
+  <p class="sous">Du plus simple au plus complet. Choisi d'après les descriptions et la popularité sur le Hub : rien n'est encore testé ici, c'est le carnet qui le dira.</p>
+  <ol class="parcours" id="parcours"></ol>
+
+  <h2>Avant chaque installation</h2>
+  <ol class="regles">
+    <li>Essayer d'abord dans le navigateur : la plupart des firmwares ont une version jouable en ligne, sans rien installer.</li>
+    <li>Sauvegarder ses sons et patterns (le Hub propose « Back up first »).</li>
+    <li>Ouvrir <a href="https://thefirmwarehub.com">The Firmware Hub</a> dans Chrome ou Edge, brancher le FM-1, choisir, « Install ». Environ une minute.</li>
+    <li>Ne pas débrancher, ne pas fermer l'onglet avant la fin.</li>
+  </ol>
+
+  <details>
+    <summary>En cas de pépin</summary>
+    <ul class="regles">
+      <li><strong>Revenir à l'officiel</strong> : sur le Hub, « Back to official V15 », en un clic. Une copie du V15 est aussi gardée dans le dépôt.</li>
+      <li><strong>Le FM-1 ne répond plus</strong> : l'éteindre, maintenir <strong>OCT−</strong> en le rallumant (mode secours USB), puis réinstaller depuis le Hub.</li>
+      <li><strong>Rien ne le trouve</strong> : il n'est presque sûrement pas cassé, la puce garde un chargeur que rien ne peut effacer. Sur Mac, suivre M-Flasher depuis la page Rescue du Hub.</li>
+      <li><strong>« save error »</strong> ou sons perdus à l'extinction : le firmware ne connaît pas la nouvelle puce. Ceux listés ici la connaissent tous.</li>
+    </ul>
+  </details>
+
+  <h2>Explorer le reste</h2>
+  <p class="sous">Tous les firmwares du Hub qui sauvegardent sur la nouvelle puce (hors bêta), du plus installé au moins installé. Descriptions d'origine, en anglais.</p>
+  <div class="filtres">
+    <select id="genre" aria-label="Genre">
+      <option value="">Tous les genres</option>
+      <option value="groove">Groovebox</option>
+      <option value="synth">Synthé</option>
+      <option value="drums">Batterie</option>
+      <option value="chords">Accords</option>
+      <option value="tracker">Tracker</option>
+      <option value="other">Autre</option>
+    </select>
+    <input id="cherche" type="search" placeholder="Chercher (acid, ambient, 808…)" aria-label="Chercher un firmware">
+  </div>
+  <p class="compte" id="compte" aria-live="polite"></p>
+  <ul class="catalogue" id="catalogue"></ul>
+  <button class="plus" id="plus" type="button" hidden>Voir plus</button>
+
+  <footer id="pied">
+    Données : <a href="https://thefirmwarehub.com">The Firmware Hub</a>. Chaque firmware appartient à son auteur.
+  </footer>
+</main>
+
+<script>
+const GENRES = { groove: "groovebox", synth: "synthé", drums: "batterie", chords: "accords", tracker: "tracker", other: "autre", dev: "base de dev" };
+const STATUTS = { "a-essayer": "à essayer", "en-cours": "en cours", "garde": "gardé", "ecarte": "écarté" };
+const PAGE = 25;
+const nf = new Intl.NumberFormat("fr-FR");
+
+const el = (tag, props = {}, ...enfants) => {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...enfants.filter(e => e != null && e !== false));
+  return n;
+};
+const lien = (href, texte, props = {}) => href ? el("a", { href, ...props }, texte) : null;
+
+async function charger() {
+  const [parcours, cat] = await Promise.all(
+    ["data/parcours.json", "data/catalogue.json"].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }))
+  );
+  const parId = Object.fromEntries(cat.firmwares.map(f => [f.id, f]));
+
+  // Fiche de l'appareil
+  const a = parcours.appareil;
+  document.getElementById("fiche").replaceChildren(
+    el("dt", {}, "firmware"), el("dd", {}, a.firmware),
+    el("dt", {}, "puce"), el("dd", {}, a.puce),
+    el("dt", {}, "navigateur"), el("dd", {}, a.navigateur),
+  );
+
+  // Prochain essai
+  const pe = parcours.etapes.find(e => e.id === parcours.prochain);
+  const pf = pe && parId[pe.id];
+  const ecran = document.getElementById("prochain");
+  if (pe && pf) {
+    const installer = pf.install || "https://thefirmwarehub.com";
+    ecran.replaceChildren(
+      el("div", { className: "etiquette" }, `PROCHAIN ESSAI · ${pf.nom.toUpperCase()} ${pf.version}`),
+      el("h2", { id: "prochain-nom" }, pf.nom),
+      el("p", {}, pe.pourquoi),
+      el("ol", {},
+        el("li", {}, "L'essayer dans le navigateur, sans rien installer."),
+        el("li", {}, "S'il plaît : sauvegarder ses sons, puis l'installer ", pf.install ? "depuis son site" : "depuis le Hub", " (Chrome ou Edge)."),
+        el("li", {}, "À regarder : ", pe.a_regarder),
+      ),
+      el("div", { className: "actions" },
+        lien(pf.essai, "Essayer dans le navigateur", { className: "btn btn-principal" }),
+        lien(installer, pf.install ? "Installer depuis son site" : "Installer depuis le Hub", { className: "btn btn-second" }),
+        lien(pf.aide, "Mode d'emploi", { className: "btn btn-second" }),
+      ),
+    );
+  } else {
+    ecran.replaceChildren(el("div", { className: "etiquette" }, "PROCHAIN ESSAI"), el("h2", { id: "prochain-nom" }, "Parcours terminé"), el("p", {}, "Tout a été essayé. On en choisit d'autres dans le catalogue ci-dessous."));
+  }
+
+  // Parcours
+  document.getElementById("parcours").replaceChildren(...parcours.etapes.map(e => {
+    const f = parId[e.id] || { nom: e.id, version: "", genres: [] };
+    return el("li", { className: "etape" + (e.id === parcours.prochain ? " est-prochain" : "") },
+      el("div", { className: "etape-tete" },
+        el("h3", {}, f.nom),
+        el("span", { className: "titre" }, e.titre),
+        el("span", { className: `statut statut-${e.statut}` }, STATUTS[e.statut] || e.statut),
+      ),
+      el("p", {}, e.pourquoi),
+      el("p", { className: "regarder" }, "À regarder : ", e.a_regarder),
+      e.notes ? el("p", { className: "notes" }, e.notes) : null,
+      el("div", { className: "liens" },
+        lien(f.essai, "Essayer en ligne"),
+        lien(f.aide, "Mode d'emploi"),
+        lien(f.editeur, "Éditeur web"),
+        lien(f.site, "Site du projet"),
+      ),
+    );
+  }));
+
+  // Catalogue
+  const liste = document.getElementById("catalogue");
+  const plus = document.getElementById("plus");
+  const genre = document.getElementById("genre");
+  const cherche = document.getElementById("cherche");
+  let visibles = PAGE;
+
+  const afficher = () => {
+    const g = genre.value, q = cherche.value.trim().toLowerCase();
+    const res = cat.firmwares.filter(f =>
+      (!g || f.genres.includes(g)) &&
+      (!q || (f.nom + " " + f.auteur + " " + f.quoi).toLowerCase().includes(q)));
+    document.getElementById("compte").textContent =
+      res.length ? `${res.length} firmware${res.length > 1 ? "s" : ""}` : "Aucun firmware ne correspond. Essayez un autre mot ou un autre genre.";
+    liste.replaceChildren(...res.slice(0, visibles).map(f => el("li", {},
+      el("div", { className: "ligne" },
+        el("strong", {}, f.nom),
+        el("span", { className: "meta" }, `${f.genres.map(x => GENRES[x] || x).join(" · ")} · ${nf.format(f.installs)} installations · v${f.version}`),
+      ),
+      el("p", {}, f.quoi),
+      el("div", { className: "liens" }, lien(f.essai, "Essayer en ligne"), lien(f.site, "Site du projet")),
+    )));
+    plus.hidden = res.length <= visibles;
+  };
+  genre.addEventListener("change", () => { visibles = PAGE; afficher(); });
+  cherche.addEventListener("input", () => { visibles = PAGE; afficher(); });
+  plus.addEventListener("click", () => { visibles += PAGE; afficher(); });
+  afficher();
+
+  document.getElementById("pied").append(` Catalogue relevé le ${cat.maj.slice(0, 10).split("-").reverse().join("/")}.`);
+}
+
+charger().catch(() => {
+  document.getElementById("prochain").replaceChildren(
+    el("div", { className: "etiquette" }, "PROCHAIN ESSAI"),
+    el("h2", { id: "prochain-nom" }, "Données introuvables"),
+    el("p", { className: "erreur" }, "Impossible de lire le parcours. Le catalogue complet reste sur "), lien("https://thefirmwarehub.com", "The Firmware Hub"));
+});
+</script>
+</body>
+</html>

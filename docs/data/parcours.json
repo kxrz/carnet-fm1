@@ -1,0 +1,50 @@
+{
+  "appareil": {
+    "firmware": "Officiel V15",
+    "puce": "Pas encore vérifiée. Probablement la nouvelle (0xB36014), comme les FM-1 vendus depuis l'automne 2026.",
+    "navigateur": "Chrome ou Edge (Safari ne parle pas MIDI)"
+  },
+  "prochain": "x0x",
+  "etapes": [
+    {
+      "id": "x0x",
+      "titre": "Les bases de la musique électronique",
+      "pourquoi": "Une boîte à rythmes 808/909 et deux basses acides 303 : les briques de la techno et de la house, sans rien d'autre à apprendre. On programme un rythme case par case et on l'entend tout de suite.",
+      "a_regarder": "Faire un rythme de 16 pas, puis une ligne de basse dessus. Est-ce que l'écran suffit pour comprendre où on est ?",
+      "statut": "a-essayer",
+      "notes": ""
+    },
+    {
+      "id": "perf1",
+      "titre": "Pour avoir de la musique tout de suite",
+      "pourquoi": "Il joue tout seul dans 22 styles, et vous le pilotez : montées, breaks, changements. Idéal pour entendre ce que le FM-1 sait faire avant de construire soi-même. Un mode d'emploi court existe en PDF.",
+      "a_regarder": "Choisir un style, faire un break et une montée. Agréable ou frustrant de ne pas tout contrôler ?",
+      "statut": "a-essayer",
+      "notes": ""
+    },
+    {
+      "id": "sloop",
+      "titre": "La groovebox que tout le monde utilise",
+      "pourquoi": "Le firmware le plus installé du Hub, et de loin. Plusieurs pistes, séquenceur pas à pas, mode morceau, effets en direct, et un éditeur web pour voir son travail en grand.",
+      "a_regarder": "Assembler un petit morceau : rythme, basse, une mélodie, puis l'enchaîner en mode song.",
+      "statut": "a-essayer",
+      "notes": ""
+    },
+    {
+      "id": "skiff",
+      "titre": "L'étape suivante, plus complète",
+      "pourquoi": "Six pistes de synthés et de batteries avec 14 moteurs sonores et un séquenceur avec accords. Plus de possibilités, donc un peu plus à apprendre : à garder pour quand SLOOP devient trop petit.",
+      "a_regarder": "Est-ce que l'écran reste lisible avec six pistes ?",
+      "statut": "a-essayer",
+      "notes": ""
+    },
+    {
+      "id": "melodee",
+      "titre": "Pour composer de vrais morceaux",
+      "pourquoi": "Morceaux de 64 sections, 32 projets, enregistrement sans quantification. Plus ambitieux, avec un éditeur web et un retour à V15 intégré. Il s'installe depuis son propre site.",
+      "a_regarder": "Enregistrer une mélodie jouée au clavier et la garder telle quelle.",
+      "statut": "a-essayer",
+      "notes": ""
+    }
+  ]
+}
