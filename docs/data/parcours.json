@@ -1,10 +1,10 @@
 {
   "appareil": {
-    "firmware": "Officiel V15",
+    "firmware": "SLOOP 2.8.5 (installé le 19/12/2026). Officiel V15 sauvegardé.",
     "puce": "Pas encore vérifiée. Probablement la nouvelle (0xB36014), comme les FM-1 vendus depuis l'automne 2026.",
     "navigateur": "Chrome ou Edge (Safari ne parle pas MIDI)"
   },
-  "prochain": "x0x",
+  "prochain": "sloop",
   "etapes": [
     {
       "id": "x0x",
@@ -26,9 +26,10 @@
       "id": "sloop",
       "titre": "La groovebox que tout le monde utilise",
       "pourquoi": "Le firmware le plus installé du Hub, et de loin. Plusieurs pistes, séquenceur pas à pas, mode morceau, effets en direct, et un éditeur web pour voir son travail en grand.",
-      "a_regarder": "Assembler un petit morceau : rythme, basse, une mélodie, puis l'enchaîner en mode song.",
-      "statut": "a-essayer",
-      "notes": ""
+      "a_regarder": "la section « Un beat en soixante secondes » : une batterie jouée librement sur la piste 4, une basse sur la piste 1, des accords sur la piste 2. Puis enchaîner les sections en mode song.",
+      "statut": "en-cours",
+      "notes": "Installé le 19/12. Il s'annonce « Felucca » en USB, c'est normal : SLOOP est construit dessus. Pour revenir à l'officiel, passer par M-UPGRADE de M-VAVE ou la page de Clipper, pas par l'éditeur SLOOP.",
+      "guide": "https://github.com/isod89/sloop-fm1/blob/main/DEMARRAGE-RAPIDE-FR.md"
     },
     {
       "id": "skiff",
