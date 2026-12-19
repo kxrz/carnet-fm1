@@ -45,7 +45,22 @@ et certains **empêchent même d'installer un autre firmware** (il faut alors un
 
 - `firmwares/<nom>/<version>/` : fichier du firmware + `source.md` (URL, date, empreinte SHA-256)
 - `firmwares/officiel-V15/` : copie vérifiée du firmware officiel M-VAVE V15 (Apache-2.0)
-- `backups/` : sauvegardes datées, prises avant chaque flash
+- `backups/` : sauvegardes datées, prises avant chaque flash. **Gardées sur le Mac seulement** (le dépôt est public).
 - `journal.md` : une entrée par essai
 - `docs/` : le site. Le parcours et les statuts sont dans `docs/data/parcours.json`.
+- `rythmes/` : rythmes de batterie en MIDI (General MIDI, canal 10), à importer dans l'éditeur SLOOP
+- `scripts/rythmes_midi.py` : refait les fichiers MIDI depuis `docs/data/rythmes.json`
+- `outils/sloop.swift` : envoie un rythme sur la piste batterie de SLOOP (sauvegarde d'abord la batterie actuelle)
 - `scripts/maj_catalogue.py` : remet à jour `docs/data/catalogue.json` depuis The Firmware Hub
+
+## Envoyer un rythme sur SLOOP
+
+FM-1 branché, SLOOP allumé, éditeur web SLOOP fermé :
+
+```
+swift outils/sloop.swift envoyer house      # ou techno, boombap, lofi, trap, breakbeat, dnb, reggaeton
+swift outils/sloop.swift restaurer backups/sloop-batterie_<date>.json   # revenir à la batterie d'avant
+```
+
+L'outil sauvegarde la batterie actuelle dans `backups/`, écrit les 16 pas, le kit, le tempo et le swing.
+Rien n'est écrit en mémoire permanente : SAVE sur le FM-1 pour garder.

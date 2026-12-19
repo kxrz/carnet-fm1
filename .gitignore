@@ -1,1 +1,4 @@
 .DS_Store
+# Sauvegardes de l'appareil : elles restent sur le Mac (le dépôt est public)
+backups/*
+!backups/.gitkeep

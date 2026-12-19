@@ -81,6 +81,20 @@
   .meta { color: var(--gris); font-size: .85rem; font-family: var(--mono); }
   .catalogue p { font-size: .9rem; margin: 4px 0 0; }
   .plus { min-height: 44px; margin-top: 8px; padding: 0 16px; font: 600 .95rem var(--sans); background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r); cursor: pointer; color: var(--encre); }
+  .rythmes { display: grid; gap: 8px; }
+  .rythme { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r); padding: 16px; }
+  .rythme h3 { margin: 0; font-size: 1.05rem; display: inline; }
+  .rythme p { font-size: .95rem; margin: 8px 0; }
+  .grille { overflow-x: auto; }
+  .grille table { border-collapse: separate; border-spacing: 2px; font: .8rem var(--mono); }
+  .grille th { text-align: right; font-weight: 400; color: var(--gris); padding-right: 8px; white-space: nowrap; }
+  .grille td { width: 18px; height: 18px; border-radius: 3px; background: #dedbd3; text-align: center; color: var(--carte); line-height: 18px; }
+  .grille td.temps { background: #d2cec4; }
+  .grille td.c-x, .grille td.c-2, .grille td.c-3, .grille td.c-4 { background: var(--encre); }
+  .grille td.c-h { background: var(--accent); }
+  .grille td.c-s { background: #8a8780; }
+  .grille td.c-g { background: #b3afa6; }
+  .legende-grille { color: var(--gris); font-size: .85rem; }
   footer { margin-top: 48px; color: var(--gris); font-size: .85rem; }
   .erreur { color: var(--accent); }
 </style>
@@ -105,6 +119,11 @@
   <h2>Le parcours</h2>
   <p class="sous">Du plus simple au plus complet. Choisi d'après les descriptions et la popularité sur le Hub : rien n'est encore testé ici, c'est le carnet qui le dira.</p>
   <ol class="parcours" id="parcours"></ol>
+
+  <h2 id="rythmes">Rythmes pour SLOOP</h2>
+  <p class="sous">Huit rythmes classiques à charger sur la piste batterie, puis à modifier. Une ligne par son, une case par pas (16 pas = une mesure).</p>
+  <p class="legende-grille">Noir : coup normal · orange : fort · gris : doux · gris clair : très doux (ghost) · chiffre : 2, 3 ou 4 coups dans le pas. Les cases plus foncées marquent les temps.</p>
+  <div class="rythmes" id="liste-rythmes"></div>
 
   <h2>Avant chaque installation</h2>
   <ol class="regles">
@@ -266,6 +285,25 @@ charger().catch(() => {
     el("h2", { id: "prochain-nom" }, "Données introuvables"),
     el("p", { className: "erreur" }, "Impossible de lire le parcours. Le catalogue complet reste sur "), lien("https://thefirmwarehub.com", "The Firmware Hub"));
 });
+async function rythmes() {
+  const R = await fetch("data/rythmes.json").then(r => r.json());
+  document.getElementById("liste-rythmes").replaceChildren(...R.rythmes.map(r => {
+    const lignes = R.sons.filter(s => r.pistes[s]).map(son => el("tr", {},
+      el("th", { scope: "row" }, son),
+      ...[...r.pistes[son]].map((c, i) => el("td", {
+        className: (c === "." ? "" : "c-" + c) + (c === "." && i % 4 === 0 ? " temps" : ""),
+        title: `${son}, pas ${i + 1}`,
+      }, /[234]/.test(c) ? c : ""))));
+    return el("article", { className: "rythme" },
+      el("h3", {}, r.nom), el("span", { className: "meta" }, `  ${r.bpm} BPM · kit ${r.kit}${r.swing ? ` · swing ${r.swing}` : ""}`),
+      el("p", {}, r.explication),
+      el("div", { className: "grille" }, el("table", { "aria-label": `Grille du rythme ${r.nom}` }, el("tbody", {}, ...lignes))),
+      el("div", { className: "liens" },
+        lien(`https://github.com/kxrz/carnet-fm1/raw/main/rythmes/${r.id}-${r.bpm}bpm.mid`, "Fichier MIDI"),
+        el("span", { className: "meta", style: "align-self:center" }, `envoi : swift outils/sloop.swift envoyer ${r.id}`)));
+  }));
+}
+rythmes().catch(() => document.getElementById("liste-rythmes").append(el("p", { className: "erreur" }, "Impossible de lire les rythmes.")));
 </script>
 </body>
 </html>

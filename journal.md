@@ -22,5 +22,6 @@ Modèle d'entrée :
 - Guide en français : https://github.com/isod89/sloop-fm1/blob/main/DEMARRAGE-RAPIDE-FR.md
 - Éditeur web : https://isod89.github.io/sloop-fm1/webapp/editor/
 - Retour à l'officiel : M-UPGRADE (m-vave.com) ou « Return to the official firmware » sur la page de Clipper, avec firmwares/officiel-V15/FM-1_015.fwsc. Pas depuis l'éditeur SLOOP (option retirée en 2.8).
+- 19/12 : rythme « House » envoyé sur la batterie par outils/sloop.swift (relu sur l'appareil : identique). Batterie d'avant (106 BPM, kit 808) sauvegardée dans backups/.
 - Impressions :
 - Je garde ? oui / non

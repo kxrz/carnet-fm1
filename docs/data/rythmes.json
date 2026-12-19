@@ -1,0 +1,141 @@
+{
+  "legende": {
+    "x": "normal",
+    "h": "fort",
+    "s": "doux",
+    "g": "ghost (très doux)",
+    "2": "double coup dans le pas",
+    "3": "triple coup",
+    "4": "quadruple coup",
+    ".": "silence"
+  },
+  "sons": [
+    "kick",
+    "kick 2",
+    "snare",
+    "clap",
+    "charley",
+    "charley ouvert",
+    "charley pied",
+    "rim",
+    "snare 2",
+    "tom grave",
+    "tom aigu",
+    "crash",
+    "ride",
+    "shaker",
+    "conga",
+    "cloche"
+  ],
+  "rythmes": [
+    {
+      "id": "house",
+      "nom": "House",
+      "bpm": 124,
+      "swing": 0,
+      "kit": "HOUSE",
+      "explication": "La grosse caisse sur chaque temps (le « four on the floor »), le clap sur les temps 2 et 4, le charley ouvert entre les temps. C'est ce charley ouvert qui fait danser.",
+      "pistes": {
+        "kick": "x...x...x...x...",
+        "clap": "....x.......x...",
+        "charley ouvert": "..x...x...x...x.",
+        "shaker": "gsgsgsgsgsgsgsgs"
+      }
+    },
+    {
+      "id": "techno",
+      "nom": "Techno",
+      "bpm": 130,
+      "swing": 0,
+      "kit": "TECHNO",
+      "explication": "Même grosse caisse que la house, mais plus sèche : un charley en doubles croches avec un accent entre les temps, et un rim pour casser la régularité.",
+      "pistes": {
+        "kick": "x...x...x...x...",
+        "clap": "....x.......x...",
+        "charley": "gshsgshsgshsgshs",
+        "rim": "...........x..x."
+      }
+    },
+    {
+      "id": "boombap",
+      "nom": "Hip-hop boom bap",
+      "bpm": 90,
+      "swing": 40,
+      "kit": "BOOMBAP",
+      "explication": "« Boom » la grosse caisse, « bap » la caisse claire sur 2 et 4. La grosse caisse décalée et le swing donnent le côté nonchalant.",
+      "pistes": {
+        "kick": "x......x..x.....",
+        "snare": "....h.......h..g",
+        "charley": "x.s.x.s.x.s.x.s."
+      }
+    },
+    {
+      "id": "lofi",
+      "nom": "Lo-fi hip-hop",
+      "bpm": 80,
+      "swing": 55,
+      "kit": "LO-FI",
+      "explication": "Un boom bap ralenti, très swingué et plus doux : caisse claire moins appuyée, charley discret, rim pour l'ambiance.",
+      "pistes": {
+        "kick": "x.....x...x.....",
+        "snare": "....x.......x...",
+        "charley": "s.g.s.g.s.g.s.g.",
+        "rim": ".......g......g."
+      }
+    },
+    {
+      "id": "trap",
+      "nom": "Trap",
+      "bpm": 140,
+      "swing": 0,
+      "kit": "TRAP",
+      "explication": "Ressenti à moitié vitesse : une seule caisse claire au milieu de la mesure. Les roulements de charley (2, 3 ou 4 coups dans un pas) font la signature du style.",
+      "pistes": {
+        "kick": "x......x.x......",
+        "clap": "........h.......",
+        "charley": "x.x.x3x.x.x.x2..",
+        "charley ouvert": "..............x."
+      }
+    },
+    {
+      "id": "breakbeat",
+      "nom": "Breakbeat",
+      "bpm": 132,
+      "swing": 10,
+      "kit": "JUNGLE",
+      "explication": "La grosse caisse ne tombe plus sur les temps : elle se cale autour de la caisse claire. Les petites caisses claires fantômes donnent le groove « cassé ».",
+      "pistes": {
+        "kick": "x.x.......x.....",
+        "snare": "....h..g.g..h..g",
+        "charley": "x.x.x.x.x.x.x.x."
+      }
+    },
+    {
+      "id": "dnb",
+      "nom": "Drum & bass",
+      "bpm": 172,
+      "swing": 0,
+      "kit": "JUNGLE",
+      "explication": "Très rapide mais simple : grosse caisse au début, caisse claire sur 2 et 4, grosse caisse décalée juste avant la seconde caisse claire. C'est le « two-step ».",
+      "pistes": {
+        "kick": "x.........x.....",
+        "snare": "....h..g....h...",
+        "charley": "x.s.x.s.x.s.x.s.",
+        "ride": "......s.......s."
+      }
+    },
+    {
+      "id": "reggaeton",
+      "nom": "Reggaeton",
+      "bpm": 95,
+      "swing": 0,
+      "kit": "DEMBOW",
+      "explication": "Grosse caisse sur chaque temps, et la caisse claire en « dembow » : boum, tchk-boum-tchk. Ce motif suffit à reconnaître le style.",
+      "pistes": {
+        "kick": "x...x...x...x...",
+        "snare": "...x..x....x..x.",
+        "charley": "s.s.s.s.s.s.s.s."
+      }
+    }
+  ]
+}
